@@ -1,0 +1,22 @@
+{
+  "name": "Conjectura — The Frontiers of Mathematics",
+  "short_name": "Conjectura",
+  "description": "Explore the deepest unsolved mysteries of mathematics through interactive visualizations and progressive learning paths.",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#03030d",
+  "theme_color": "#03030d",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "assets/icon-192.png",
+      "type": "image/png",
+      "sizes": "192x192"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "type": "image/png",
+      "sizes": "512x512"
+    }
+  ]
+}

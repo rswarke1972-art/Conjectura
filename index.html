@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conjectura — The Frontiers of Mathematics</title>
+  <meta name="description" content="Explore the deepest unsolved mysteries of mathematics. Interactive visualizations, timelines, roadmaps, and progressive explanations.">
+  <meta name="theme-color" content="#03030b">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" href="assets/icon-192.png">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <!-- KaTeX CSS & JS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body);"></script>
+
+  <!-- Base Styling -->
+  <link rel="stylesheet" href="index.css">
+</head>
+<body class="mode-explorer dark-theme">
+  <!-- Stars background effect -->
+  <div class="stars-container">
+    <div class="stars"></div>
+    <div class="twinkling"></div>
+  </div>
+
+  <div class="app-layout">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar-nav">
+      <div class="brand">
+        <div class="brand-logo">
+          <i class="fa-solid fa-infinity logo-icon animate-pulse"></i>
+          <span class="brand-name">CONJECTURA</span>
+        </div>
+        <p class="brand-tagline">Map of the Unknown</p>
+      </div>
+
+      <nav class="nav-menu">
+        <a href="#dashboard" class="nav-link active" data-target="dashboard">
+          <i class="fa-solid fa-chart-line"></i>
+          <span>Dashboard</span>
+        </a>
+        <a href="#millennium" class="nav-link" data-target="millennium">
+          <i class="fa-solid fa-vortex"></i>
+          <span>Millennium Hub</span>
+        </a>
+        <a href="#encyclopedia" class="nav-link" data-target="encyclopedia">
+          <i class="fa-solid fa-book-open"></i>
+          <span>Encyclopedia</span>
+        </a>
+        <a href="#visualizers" class="nav-link" data-target="visualizers">
+          <i class="fa-solid fa-compass-drafting"></i>
+          <span>Visualizers Lab</span>
+        </a>
+        <a href="#roadmaps" class="nav-link" data-target="roadmaps">
+          <i class="fa-solid fa-route"></i>
+          <span>Roadmaps</span>
+        </a>
+        <a href="#mathematicians" class="nav-link" data-target="mathematicians">
+          <i class="fa-solid fa-user-graduate"></i>
+          <span>Math Archive</span>
+        </a>
+        <a href="#theorems" class="nav-link" data-target="theorems">
+          <i class="fa-solid fa-scroll"></i>
+          <span>Theorem Explorer</span>
+        </a>
+        <a href="#timeline" class="nav-link" data-target="timeline">
+          <i class="fa-solid fa-timeline"></i>
+          <span>Timeline Page</span>
+        </a>
+      </nav>
+
+      <div class="pwa-install-wrapper">
+        <button id="pwa-install-btn" class="btn btn-primary btn-block glow-blue hide">
+          <i class="fa-solid fa-download"></i> Install App
+        </button>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="theme-toggle-btn" id="theme-toggle">
+          <i class="fa-solid fa-moon"></i>
+          <span>Dark Mode</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      <!-- Header -->
+      <header class="app-header">
+        <div class="header-left">
+          <div class="search-bar">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="global-search" placeholder="Search problems, theorems, mathematicians...">
+          </div>
+        </div>
+        <div class="header-right">
+          <!-- Learning Mode Selector -->
+          <div class="mode-selector-wrapper">
+            <span class="mode-label">Learning Mode:</span>
+            <div class="mode-selector">
+              <button class="mode-btn active" data-mode="explorer" title="Curious beginners & analogies">Explorer</button>
+              <button class="mode-btn" data-mode="student" title="High school & undergraduate mathematical details">Student</button>
+              <button class="mode-btn" data-mode="research" title="Advanced rigorous math & publications">Research</button>
+            </div>
+          </div>
+          
+          <!-- Header Actions (Responsive theme toggle & PWA download) -->
+          <div class="header-actions">
+            <button id="theme-toggle-header" class="header-action-btn" title="Toggle Theme">
+              <i class="fa-solid fa-moon"></i>
+            </button>
+            <button id="pwa-install-header" class="header-action-btn glow-blue hide" title="Install App">
+              <i class="fa-solid fa-download"></i>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Scrollable Panels Container -->
+      <div class="panels-container">
+        <!-- 1. DASHBOARD VIEW -->
+        <section id="view-dashboard" class="view-panel active">
+          <!-- Dynamically populated by dashboard.js -->
+        </section>
+
+        <!-- 2. MILLENNIUM PROBLEMS HUB -->
+        <section id="view-millennium" class="view-panel">
+          <div class="view-header">
+            <h1 class="view-title font-title text-glow">The Millennium Problems</h1>
+            <p class="view-subtitle">Seven of the most difficult and profound mathematical challenges declared by the Clay Mathematics Institute in 2000. Each carries a $1,000,000 bounty.</p>
+          </div>
+          <div class="problems-grid" id="millennium-grid">
+            <!-- Populated by JS -->
+          </div>
+        </section>
+
+        <!-- 3. ENCYCLOPEDIA VIEW -->
+        <section id="view-encyclopedia" class="view-panel">
+          <div class="view-header">
+            <h1 class="view-title font-title text-glow">Encyclopedia of Unsolved Mathematics</h1>
+            <p class="view-subtitle">A collection of famous open conjectures, arithmetic questions, and geometric puzzles spanning centuries of mathematical exploration.</p>
+            <div class="filter-bar">
+              <button class="filter-btn active" data-filter="all">All Conjectures</button>
+              <button class="filter-btn" data-filter="Beginner">Beginner</button>
+              <button class="filter-btn" data-filter="Intermediate">Intermediate</button>
+              <button class="filter-btn" data-filter="Advanced">Advanced</button>
+              <button class="filter-btn" data-filter="Research">Research</button>
+            </div>
+          </div>
+          <div class="problems-grid" id="encyclopedia-grid">
+            <!-- Populated by JS -->
+          </div>
+        </section>
+
+        <!-- 4. VISUALIZERS LAB VIEW -->
+        <section id="view-visualizers" class="view-panel">
+          <div class="view-header">
+            <h1 class="view-title font-title text-glow">Visualizations Lab</h1>
+            <p class="view-subtitle">Interact with mathematical concepts in real-time. Test values, deforms, and algorithms across 9 dedicated labs.</p>
+          </div>
+          <div class="visualizer-selection-grid" id="visualizer-menu">
+            <!-- Dynamic visualizer cards -->
+          </div>
+          <div class="visualizer-playground hide" id="visualizer-playground-container">
+            <div class="playground-header">
+              <button id="close-visualizer-btn" class="btn btn-secondary"><i class="fa-solid fa-chevron-left"></i> Back to Lab</button>
+              <h2 id="current-visualizer-title" class="playground-title font-title text-glow-cyan">Visualizer Title</h2>
+            </div>
+            <div class="playground-body" id="visualizer-mount">
+              <!-- Visualizers inject canvas/controls here -->
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. ROADMAPS VIEW -->
+        <section id="view-roadmaps" class="view-panel">
+          <div class="view-header">
+            <h1 class="view-title font-title text-glow">Mathematical Roadmaps</h1>
+            <p class="view-subtitle">Track your mathematical understanding. Complete topics to unlock higher levels and advance toward the major open problems.</p>
+          </div>
+          <div class="roadmaps-container" id="roadmaps-list">
+            <!-- Populated by JS -->
+          </div>
+        </section>
+
+        <!-- 6. MATHEMATICIANS ARCHIVE -->
+        <section id="view-mathematicians" class="view-panel">
+          <div class="view-header">
+            <h1 class="view-title font-title text-glow">Mathematicians Archive</h1>
+            <p class="view-subtitle">Explore the lives, contributions, and historical timelines of the thinkers who pushed the boundaries of the mathematical universe.</p>
+          </div>
+          <div class="mathematicians-grid" id="mathematicians-grid">
+            <!-- Populated by JS -->
+          </div>
+        </section>
+
+        <!-- 7. THEOREM EXPLORER -->
+        <section id="view-theorems" class="view-panel">
+          <div class="view-header">
+            <h1 class="view-title font-title text-glow">Theorem Explorer</h1>
+            <p class="view-subtitle">Foundational theorems essential for understanding the frontiers of modern mathematical research.</p>
+          </div>
+          <div class="theorems-grid" id="theorems-grid">
+            <!-- Populated by JS -->
+          </div>
+        </section>
+
+        <!-- 8. TIMELINE VIEW -->
+        <section id="view-timeline" class="view-panel">
+          <div class="view-header">
+            <h1 class="view-title font-title text-glow">Mathematical History Timeline</h1>
+            <p class="view-subtitle">Travel through time from ancient geometry to the resolution of the Poincaré Conjecture.</p>
+          </div>
+          <div class="timeline-navigation-container">
+            <input type="range" id="timeline-slider" min="0" max="9" value="0" class="timeline-slider-control">
+            <div class="timeline-year-markers" id="timeline-year-markers">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+          <div class="timeline-display-area" id="timeline-display-area">
+            <!-- Populated by JS -->
+          </div>
+        </section>
+
+        <!-- 9. DETAIL PANEL (DYNAMIC MODAL OR SLIDEOUT FOR PROBLEM VIEW) -->
+        <div class="details-slideout hide" id="details-slideout">
+          <div class="slideout-content" id="details-content-mount">
+            <!-- Populated on click of card -->
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Load Data Modules -->
+  <script src="data/problems.js"></script>
+  <script src="data/mathematicians.js"></script>
+  <script src="data/roadmaps.js"></script>
+  <script src="data/theorems.js"></script>
+  <script src="data/timeline.js"></script>
+
+  <!-- Load Visualizer Script Registry and Individual Modules -->
+  <script>
+    // Central registry for mathematical visualization initializers
+    window.visualizerRegistry = {};
+  </script>
+  <script src="components/visualizations/prime-visualizer.js"></script>
+  <script src="components/visualizations/ulam-spiral.js"></script>
+  <script src="components/visualizations/collatz-simulator.js"></script>
+  <script src="components/visualizations/graph-coloring.js"></script>
+  <script src="components/visualizations/riemann-zeta.js"></script>
+  <script src="components/visualizations/fractal-explorer.js"></script>
+  <script src="components/visualizations/topology-demo.js"></script>
+  <script src="components/visualizations/fluid-dynamics.js"></script>
+  <script src="components/visualizations/probability-lab.js"></script>
+
+  <!-- Load UI Components and Main Logic -->
+  <script src="components/dashboard.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
